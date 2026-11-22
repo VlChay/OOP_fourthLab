@@ -1,1 +1,6 @@
 oop_fourthlab/target/
+docs
+.env
+.idea/
+*.iml
+
