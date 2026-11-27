@@ -6,7 +6,7 @@ public class StartCommand implements Command {
     public String execute() {
         return """
                 Привет! Я бот с расписанием ЛЭТИ.
-                Напиши /help, чтобы увидеть список команд.
+                Пользуйся кнопками снизу или напиши /help.
                 """.trim();
     }
 }
