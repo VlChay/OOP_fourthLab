@@ -5,7 +5,7 @@ import com.oop_fourthlab.schedule.DayView;
 import com.oop_fourthlab.schedule.Lesson;
 import com.oop_fourthlab.schedule.NearLesson;
 import com.oop_fourthlab.schedule.ScheduleProvider;
-import com.oop_fourthlab.schedule.ScheduleUnavailableException;
+import com.oop_fourthlab.exception.ScheduleUnavailableException;
 import com.oop_fourthlab.schedule.WeekParity;
 import com.oop_fourthlab.schedule.WeekSchedule;
 import java.time.DayOfWeek;
