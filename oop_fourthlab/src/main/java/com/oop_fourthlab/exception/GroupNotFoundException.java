@@ -1,4 +1,4 @@
-package com.oop_fourthlab.schedule;
+package com.oop_fourthlab.exception;
 
 public class GroupNotFoundException extends RuntimeException {
 

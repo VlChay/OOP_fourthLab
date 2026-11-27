@@ -8,12 +8,42 @@ import java.time.DayOfWeek;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import org.springframework.stereotype.Component;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboardMarkup;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardRow;
 
 @Component
 public class MessageFormatter {
 
+    public static final String BUTTON_NEAR = "Ближайшее занятие";
+    public static final String BUTTON_TOMORROW = "На завтра";
+    public static final String BUTTON_DAY = "На день";
+    public static final String BUTTON_ALL = "На неделю";
+    public static final String BUTTON_HELP = "Помощь";
+    public static final String BUTTON_CANCEL = "Отмена";
+
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+    public ReplyKeyboardMarkup mainMenu() {
+        KeyboardRow firstRow = new KeyboardRow();
+        firstRow.add(BUTTON_NEAR);
+        firstRow.add(BUTTON_TOMORROW);
+
+        KeyboardRow secondRow = new KeyboardRow();
+        secondRow.add(BUTTON_DAY);
+        secondRow.add(BUTTON_ALL);
+
+        KeyboardRow thirdRow = new KeyboardRow();
+        thirdRow.add(BUTTON_HELP);
+        thirdRow.add(BUTTON_CANCEL);
+
+        return ReplyKeyboardMarkup.builder()
+                .keyboard(List.of(firstRow, secondRow, thirdRow))
+                .resizeKeyboard(true)
+                .isPersistent(true)
+                .inputFieldPlaceholder("Выбери кнопку или введи команду")
+                .build();
+    }
 
     public String formatNearLesson(String groupNumber, NearLesson nearLesson) {
         return "Ближайшее занятие для группы " + groupNumber + "\n"
