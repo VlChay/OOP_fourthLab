@@ -3,7 +3,6 @@ package com.oop_fourthlab.schedule.leti;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.oop_fourthlab.exception.GroupNotFoundException;
 import com.oop_fourthlab.exception.ScheduleUnavailableException;
@@ -22,7 +21,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Parser {
-
     private static final Map<String, DayOfWeek> DAYS = Map.of(
             "ПОНЕДЕЛЬНИК", DayOfWeek.MONDAY,
             "ВТОРНИК", DayOfWeek.TUESDAY,
@@ -61,7 +59,7 @@ public class Parser {
 
             if (lessonsArray != null) {
                 for (JsonElement element : lessonsArray) {
-                    addLessons(lessons, element.getAsJsonObject());
+                    addLesson(lessons, element.getAsJsonObject());
                 }
             }
 
@@ -87,7 +85,7 @@ public class Parser {
         return new SemesterInfo(toDate(startElement.getAsString()), endDate);
     }
 
-    private void addLessons(List<Lesson> lessons, JsonObject lesson) {
+    private void addLesson(List<Lesson> lessons, JsonObject lesson) {
         String name = lesson.get("name").getAsString();
         String type = lesson.get("subjectType").getAsString();
         String teacher = lesson.get("teacher").getAsString();
@@ -112,17 +110,19 @@ public class Parser {
     }
 
     private JsonObject toJson(String json) {
+        JsonObject root;
+
         try {
-            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-
-            if (root.has("message")) {
-                throw new ScheduleUnavailableException("Ошибка API: " + root.get("message"));
-            }
-
-            return root;
-        } catch (JsonParseException | IllegalStateException exception) {
+            root = JsonParser.parseString(json).getAsJsonObject();
+        } catch (Exception exception) {
             throw new ScheduleUnavailableException("Не удалось разобрать ответ API", exception);
         }
+
+        if (root.has("message")) {
+            throw new ScheduleUnavailableException("Ошибка API: " + root.get("message"));
+        }
+
+        return root;
     }
 
     private LocalDate toDate(String value) {

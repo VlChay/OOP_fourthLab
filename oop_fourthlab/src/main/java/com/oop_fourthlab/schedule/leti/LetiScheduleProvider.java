@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class LetiScheduleProvider implements ScheduleProvider {
-
     private final Requester requester;
     private final Parser parser;
 

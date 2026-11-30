@@ -17,7 +17,6 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class ParserTest {
-
     private final Parser parser = new Parser();
 
     @Test
