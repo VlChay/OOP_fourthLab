@@ -89,18 +89,18 @@ public class UpdateRouter {
     private boolean handleButton(Long chatId, String text) {
         switch (text) {
             case MessageFormatter.BUTTON_NEAR -> {
-                askGroup(chatId, PendingAction.NEAR, "Напиши номер группы, например 4111.");
+                askGroup(chatId, PendingAction.NEAR, "Напиши номер группы, например 5352.");
                 return true;
             }
             case MessageFormatter.BUTTON_TOMORROW -> {
-                askGroup(chatId, PendingAction.TOMORROW, "Напиши номер группы, например 4111.");
+                askGroup(chatId, PendingAction.TOMORROW, "Напиши номер группы, например 5352.");
                 return true;
             }
             case MessageFormatter.BUTTON_DAY -> {
                 askGroup(
                         chatId,
                         PendingAction.DAY,
-                        "Напиши день, неделю и группу. Например: monday odd 4111"
+                        "Напиши день, неделю и группу. Например: monday odd 5352"
                 );
                 return true;
             }
@@ -108,7 +108,7 @@ public class UpdateRouter {
                 askGroup(
                         chatId,
                         PendingAction.ALL,
-                        "Напиши неделю и группу. Например: odd 4111"
+                        "Напиши неделю и группу. Например: odd 5352"
                 );
                 return true;
             }

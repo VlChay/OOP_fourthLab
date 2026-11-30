@@ -48,7 +48,7 @@ public class MessageFormatter {
     public String formatNearLesson(String groupNumber, NearLesson nearLesson) {
         return "Ближайшее занятие для группы " + groupNumber + "\n"
                 + DATE.format(nearLesson.date())
-                + ", " + dayName(nearLesson.day()) + "\n"
+                + ",\t" + dayName(nearLesson.day()) + "\n"
                 + formatLesson(nearLesson.lesson());
     }
 
@@ -64,10 +64,10 @@ public class MessageFormatter {
             text.append("Занятий нет.");
         } else {
             for (Lesson lesson : dayView.lessons()) {
-                text.append("\n").append(formatLesson(lesson));
+                text.append("\n").append(formatLesson(lesson)).append("\n");
             }
         }
-
+        
         return text.toString();
     }
 
@@ -77,12 +77,12 @@ public class MessageFormatter {
                 .append(", ").append(parity.russian()).append(" неделя\n");
 
         for (DayView day : days) {
-            text.append("\n").append(dayName(day.day())).append("\n");
+            text.append("\n                  ").append(dayName(day.day())).append("\n");
             if (day.lessons().isEmpty()) {
-                text.append("  —\n");
+                text.append("  Пар нет)67ww\n");
             } else {
                 for (Lesson lesson : day.lessons()) {
-                    text.append("  ").append(formatLesson(lesson)).append("\n");
+                    text.append("  ").append(formatLesson(lesson)).append("\n\n");
                 }
             }
         }
@@ -92,18 +92,19 @@ public class MessageFormatter {
 
     private String formatLesson(Lesson lesson) {
         StringBuilder text = new StringBuilder();
-        text.append(lesson.start().format(TIME))
-                .append("–")
+        text.append("      ")
+                .append(lesson.start().format(TIME))
+                .append(" – ")
                 .append(lesson.end().format(TIME))
-                .append(" ")
+                .append("\n")
                 .append(lesson.subject())
                 .append(" (").append(lesson.type()).append(")");
 
         if (lesson.room() != null && !lesson.room().isBlank()) {
-            text.append(", ауд. ").append(lesson.room());
+            text.append("\nауд. ").append(lesson.room());
         }
         if (lesson.teacher() != null && !lesson.teacher().isBlank()) {
-            text.append(", ").append(lesson.teacher());
+            text.append("\n").append(lesson.teacher());
         }
 
         return text.toString();
