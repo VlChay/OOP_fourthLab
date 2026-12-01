@@ -137,6 +137,7 @@ public class UpdateRouter {
         if (spaceIndex >= 0) {
             command = command.substring(0, spaceIndex);
         }
+        
         return TYPED_COMMANDS.contains(command.toLowerCase(Locale.ROOT));
     }
 
@@ -146,14 +147,21 @@ public class UpdateRouter {
             log.command(chatId, command.getClass().getSimpleName());
             sendLong(chatId, command.execute());
         } catch (UserInputException exception) {
+            
             send(chatId, exception.getMessage());
+        
         } catch (GroupNotFoundException exception) {
+         
             send(chatId, "Группа не найдена: " + exception.getMessage());
+        
         } catch (ScheduleUnavailableException exception) {
             log.error("Расписание недоступно", exception);
+            
             send(chatId, "Расписание сейчас недоступно. Попробуй позже.");
+        
         } catch (Exception exception) {
             log.error("Не удалось обработать сообщение", exception);
+            
             send(chatId, "Внутренняя ошибка. Попробуй позже.");
         }
     }
@@ -192,11 +200,13 @@ public class UpdateRouter {
 
     private void send(Long chatId, String text) {
         try {
-            telegramClient.execute(SendMessage.builder()
+            telegramClient
+                    .execute(SendMessage.builder()
                     .chatId(chatId)
                     .text(text)
                     .replyMarkup(formatter.mainMenu())
                     .build());
+                    
             log.sent(chatId);
         } catch (TelegramApiException exception) {
             log.error("Не удалось отправить сообщение", exception);

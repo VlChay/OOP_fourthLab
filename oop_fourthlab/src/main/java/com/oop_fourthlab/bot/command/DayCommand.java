@@ -20,7 +20,9 @@ public class DayCommand implements Command {
             WeekParity parity,
             ScheduleService scheduleService,
             MessageFormatter formatter
-    ) {
+    ) 
+    
+    {
         this.groupNumber = groupNumber;
         this.day = day;
         this.parity = parity;
