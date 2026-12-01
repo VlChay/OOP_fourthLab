@@ -5,5 +5,5 @@ docs
 *.iml
 
 oop_fourthlab/src/main/resources/application.yml
-oop_fourthlab/start.sh
+
 .vscode/settings.json
